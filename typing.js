@@ -76,9 +76,17 @@ const wordCategories = {
 const words = Object.values(wordCategories).flat();
 
 const TARGET      = 20;
-const BASE_DELAY  = 5000;
-const MIN_DELAY   = 2000;
-const DELAY_STEP  = 70;
+const EASY_WORD_COUNT   = 7;
+const MEDIUM_WORD_COUNT = 8;
+const BASE_DELAY  = 5500;
+const MIN_DELAY   = 2500;
+const DELAY_STEP  = 90;
+
+const wordTiers = [
+  words.filter(word => word.length <= 5),
+  words.filter(word => word.length >= 6 && word.length <= 7),
+  words.filter(word => word.length >= 8 && word.length <= 9),
+];
 
 const startBtn    = document.getElementById('generateButton');
 const restartBtn  = document.getElementById('restartButton');
@@ -112,8 +120,10 @@ let pauseStarted  = null;
 let isWinOverlay  = false;
 
 function getRandWord() {
+  const tierIndex = score < EASY_WORD_COUNT ? 0 : score < EASY_WORD_COUNT + MEDIUM_WORD_COUNT ? 1 : 2;
+  const pool = wordTiers[tierIndex];
   let w = lastWord;
-  while (w === lastWord) w = words[Math.floor(Math.random() * words.length)];
+  while (w === lastWord) w = pool[Math.floor(Math.random() * pool.length)];
   return w;
 }
 
