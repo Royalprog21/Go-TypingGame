@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Game 🤗</title>
+  <link rel="stylesheet" href="typing.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <header>
+    <div class="logo">KeyRush</div>
+    <p class="tagline">Are you ready to have fun? 😋 press those keys 🤪</p>
+  </header>
+
+  <main>
+    <div id="hud">
+      <div class="hud-card">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="score">0 / 20</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Speed</span>
+        <span class="hud-value" id="speed">1.0×</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Streak</span>
+        <span class="hud-value" id="streak">0</span>
+      </div>
+    </div>
+
+    <div id="progress-wrap">
+      <div id="progress-bar"></div>
+    </div>
+
+    <div id="word-area">
+      <p id="randomWord" class="hint">Words are limited but…🥰</p>
+    </div>
+
+    <div id="timer-wrap">
+      <div id="timer-bar"></div>
+    </div>
+
+    <div id="input-area">
+      <input type="text" id="inputWord" placeholder="Enter the words here…" disabled autocomplete="off" spellcheck="false">
+      <p id="endTag">press enter to submit</p>
+    </div>
+
+    <div id="btn-row">
+      <button id="generateButton">Get started</button>
+      <button id="pauseButton" disabled>Pause</button>
+      <button id="restartButton" disabled>Restart</button>
+    </div>
+  </main>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card">
+      <div id="overlay-emoji">🎉</div>
+      <h2 id="overlay-title">You win!</h2>
+      <p id="overlay-msg">20 words correct.</p>
+      <div id="overlay-stats"></div>
+      <button id="overlay-btn">Play again</button>
+    </div>
+  </div>
+
+  <script src="typing.js"></script>
+</body>
+</html>
